@@ -1,39 +1,39 @@
-Diagrama de red (puedes usar herramientas como Excalidraw o Draw.io).
-
-Hardware utilizado (especificando si usás routers específicos o máquinas virtuales).
-
-Configuración de segmentación (VLANs, Firewalls).
-
-# Secure Home Lab Environment & Network Segmentation
+# Secure Home Lab Environment & Network Segmentation 🚀
 
 ## Overview
-This project documents the architecture and implementation of a dedicated cybersecurity laboratory. The primary goal was to create a controlled environment for malware analysis, penetration testing, and network monitoring while ensuring the security of the host machine and the local network (LAN).
+This repository documents the architecture and implementation of a dedicated cybersecurity laboratory. The primary goal is to provide a controlled, enterprise-grade environment for malware analysis, penetration testing, and network monitoring, ensuring total isolation between the host machine and the virtualized segments.
 
 ## Technical Specifications
-* **Hypervisor:** [e.g., Proxmox VE / VMware]
-* **Firewall/Router:** pfSense 2.7.x
-* **IDS/IPS:** Snort (Integrated into pfSense)
-* **Switching:** Virtualized VLANs for network isolation.
+* **Hypervisor:** Oracle VirtualBox
+* **Firewall/Router:** pfSense 2.8.1-RELEASE
+* **Management OS:** Windows Tiny10 (Optimized for low resource overhead)
+* **Security Tools:** Kali Linux (Rolling Edition)
+* **Network Switching:** Virtualized Internal Networks (VLANs) for hardware-level isolation.
 
 ## Network Architecture
-The lab is segmented into three distinct zones to ensure maximum control:
+The laboratory is logically segmented into three distinct zones managed by the pfSense gateway:
 
-1.  **Management Zone (VLAN 10):** Reserved for the host machine and secure administration interfaces.
-2.  **Attack Zone (VLAN 20):** Dedicated to Kali Linux and offensive security tools.
-3.  **Victim Zone (VLAN 30):** An isolated "sandbox" containing vulnerable instances (Metasploitable, Windows 10 unpatched).
+| Segment | Interface | Subnet | Purpose |
+| :--- | :--- | :--- | :--- |
+| **WAN** | `vtnet0` | DHCP (Bridged) | Upstream Connectivity |
+| **Management (VLAN 10)** | `vtnet1` | 192.168.10.0/24 | Secure administration via Windows Tiny10 |
+| **Lab/Attack (VLAN 20)** | `vtnet2` | 192.168.20.0/24 | Active testing zone (Kali Linux & Target Machines) |
+
+
 
 ## Firewall Implementation (Project #11)
-The core of this lab is a **pfSense** instance. The following security policies have been implemented:
+The core of this lab is a hardened **pfSense** instance. The following security policies have been implemented during Phase 1:
 
-* **Isolation Policy:** The Victim Zone is strictly prohibited from initiating connections to the Management Zone or the WAN (Internet).
-* **Access Control:** Only specific ports (SSH, RDP, HTTP) are allowed from the Attack Zone to the Victim Zone for controlled exploitation.
-* **Logging:** All dropped packets and inter-VLAN traffic are logged for forensic analysis.
+1.  **Implicit Deny Policy:** All new interfaces (OPT1) are blocked by default.
+2.  **Granular Access Control:** Provisioned stateful "Pass" rules for the Lab Zone to allow outbound traffic (Internet) while maintaining isolation from the Management Zone.
+3.  **DNS & Routing:** Configured specialized DNS resolution and tuned WAN interface for virtualized NAT environments (RFC1918 suppression).
 
 ## How to Replicate
-1.  Import the pfSense configuration located in `/configs/pfsense-config.xml`.
-2.  Set up virtual network adapters according to the `diagrams/network-topology.png`.
-3.  Ensure "Promiscuous Mode" is enabled on the virtual switch for packet sniffing exercises.
+1.  **Configurations:** Import the XML files located in the `/configs/` directory.
+2.  **Topology:** Reference the diagrams in `/diagrams/` to match VirtualBox Internal Network names (`vlan-mgmt`, `vlan-lab`).
+3.  **Security:** Ensure "Promiscuous Mode" is set to "Allow All" on the VirtualBox adapters for packet sniffing exercises.
 
-## Future Enhancements
-* Integration of a SIEM (ELK Stack) for centralized log management.
-* Implementation of a Domain Controller to simulate Enterprise environments.
+## Future Enhancements & In-Progress
+* [ ] **Active Directory Integration:** Deployment of a Windows Server Domain Controller (Project: Automated User Provisioning via PowerShell).
+* [ ] **SIEM Deployment:** Implementation of ELK Stack for centralized log management.
+* [x] **Network Segmentation:** Successful isolation of Management and Lab zones via stateful rules.

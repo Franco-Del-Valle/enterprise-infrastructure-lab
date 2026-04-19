@@ -28,15 +28,16 @@ for ($i=1; $i -le 100; $i++) {
     New-ADUser -Name $n -SamAccountName $n -Path $path -AccountPassword $pw -Enabled $true -ChangePasswordAtLogon $true
 }
 ```
-##📸 Technical Evidence
-###Static IP Configuration Success
-This screenshot confirms the persistent network configuration required for a stable Domain Controller.
+## 💼 Technical Evidence
 
-###AD DS Role Deployment
-Validation of the binary installation process before the forest promotion.
+### Static IP Configuration Success
+This screenshot confirms the persistent network configuration required for a stable Domain Controller. (See: assets/succesfully-enabled-static-adressing.PNG)
 
-##📊Bulk Automation & Database Validation
-This capture demonstrates the manual script execution and the subsequent query confirming the successful creation of the Active Directory objects.
+### AD DS Role Deployment
+Validation of the binary installation process before the forest promotion. (See: assets/image_26da8a.png)
 
-##🛡️ Hardening & Security Perspective
+## 📊 Bulk Automation & Database Validation
+This capture demonstrates the manual script execution and the subsequent query confirming the successful creation of the Active Directory objects. (See: assets/image_954d3e.png)
+
+## 🛡️ Hardening & Security Perspective
 By utilizing the Server Core edition, the OS attack surface is significantly minimized (Reduced Resource Footprint). This setup serves as a secure foundation for further testing of Group Policy Objects (GPOs), lateral movement defense, and centralized access control. The removal of the GUI and unnecessary binaries aligns with the principle of Least Functionality.

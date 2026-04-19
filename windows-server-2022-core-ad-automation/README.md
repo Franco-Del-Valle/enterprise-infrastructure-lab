@@ -27,7 +27,7 @@ for ($i=1; $i -le 100; $i++) {
     $n = "user" + $i.ToString("000")
     New-ADUser -Name $n -SamAccountName $n -Path $path -AccountPassword $pw -Enabled $true -ChangePasswordAtLogon $true
 }
-
+```
 📸 Technical Evidence
 Static IP Configuration Success
 This screenshot confirms the persistent network configuration required for a stable Domain Controller.

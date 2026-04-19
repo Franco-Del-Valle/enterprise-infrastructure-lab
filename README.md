@@ -1,34 +1,34 @@
-# IT Infrastructure & Networking Projects
+# Security Operations Center (SOC) Lab
 
-This repository serves as a centralized hub for my professional laboratory environments, focusing on network administration, enterprise-grade operating systems, and cybersecurity infrastructure.
+This repository serves as a comprehensive log of my security operations, ranging from defensive monitoring to offensive security auditing. It centralizes various projects focused on threat detection, vulnerability research, and incident documentation.
 
-## 📂 Project Portfolio
+## 📂 Operational Segments
 
-### 1. [VM Environments & Baseline Architecture](./vm-environments)
-The foundational layer of the laboratory, encompassing the virtualization setup and core identity services.
-* **Core Setup:** Multi-segmented network via pfSense, Kali Linux auditing nodes, and Tiny10 endpoints.
-* **Featured Implementation:** [Windows Server 2022 Core: AD DS Automation](./vm-environments/windows-server-2022-core-ad-automation) — Deployment of a GUI-less Domain Controller with PowerShell-based bulk user provisioning.
-* **Tech Stack:** VirtualBox, Windows Server Core, pfSense, PowerShell.
+### 1. Offensive Security (Red Team)
+Tactical auditing and penetration testing to identify network weaknesses.
+* **Exploitation Labs:** Practical experience with Metasploit Framework, Nmap advanced reconnaissance, and credential harvesting techniques (Projects 3, 6, 8, 19, 24).
+* **Advanced Auditing:** Wireless security testing and lateral movement simulation (Projects 33, 34, 37, 43).
 
-### 2. [Custom Cyber Ranges](./custom-cyber-ranges)
-A collection of tailored network scenarios designed for security testing and defensive posture evaluation.
-* **Focus:** Network traffic analysis, firewall rule implementation (L3/L4 filtering), and vulnerability assessment within isolated segments.
+### 2. Defensive Security (Blue Team)
+Monitoring, detection, and hardening of virtualized infrastructure.
+* **Traffic Analysis:** Deep packet inspection and protocol analysis using Wireshark and Syslog monitoring (Projects 9, 17).
+* **System Hardening:** Implementing defensive baselines and log auditing (Project 23).
 
-### 3. [PKI & Authentication Services](./pki-auth)
-Implementation of centralized trust and identity verification systems.
-* **Focus:** Certificate Authority (CA) setup, SSL/TLS management, and secure authentication protocols for infrastructure services.
+### 3. Threat Hunting & Vulnerability Research
+Proactive identification of vulnerabilities and system weaknesses.
+* **CVE Research:** In-depth study and reproduction of documented vulnerabilities (Projects 18, 25).
+* **Risk Assessment:** Automated and manual vulnerability scanning across multi-segmented networks (Projects 36, 38).
 
----
-
-## 🛠️ Core Competencies Demonstrated
-
-* **Infrastructure as Code (IaC) & Automation:** Leveraging PowerShell scripting to automate object creation and minimize configuration drift.
-* **Security Hardening:** Implementing "Least Functionality" principles by deploying Server Core editions and minimizing the OS resource footprint.
-* **Network Segmentation:** Configuration of inter-VLAN routing, static DHCP leases, and internal network isolation using Type 2 Hypervisors.
-* **Directory Services:** Management of Organizational Units (OU), DNS authoritative zones, and forest-level security policies.
-
-## 📈 Professional Goals
-As a **Cybersecurity Aspirant** currently working in the telecommunications sector (LinkNet), these projects represent my commitment to mastering complex enterprise environments and securing critical network infrastructure.
+### 4. Incident Documentation & Writeups
+Detailed reports of findings and laboratory results.
+* **Technical Reporting:** Comprehensive post-incident reports (Writeups) documenting methodology, indicators of compromise (IoCs), and remediation strategies (Projects 7 & 10).
 
 ---
-*Created and maintained by **Franco Del Valle (GhostDemon2020)***
+
+## 🛠️ Core Tools & Technologies
+* **Analysis & Exploitation:** Wireshark, Nmap, Metasploit, Burp Suite.
+* **Monitoring:** Snort IDS, Windows Event Viewer, Linux Syslog.
+* **Environments:** Kali Linux, Windows Server Core, Vulnerable VM instances.
+
+## 📈 Goals
+The objective of this repository is to demonstrate a 360-degree view of cybersecurity operations, balancing the "Attacker's Mindset" with the "Defender's Rigor."

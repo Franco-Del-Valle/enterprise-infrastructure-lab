@@ -16,7 +16,7 @@ Write-Host "==========================================================" -Foregro
 Write-Host "[+] Configuring Account & Password Policies..." -ForegroundColor Yellow
 # Force Administrator password expiration to promote rotation
 Set-LocalUser -Name "Administrator" -PasswordNeverExpires $false
-# Account lockout: 5 failed attempts, 30 min duration
+# Account lockout: 5 failed attempts, 30 min duration (Corrected Threshold)
 net accounts /lockoutthreshold:5 /lockoutduration:30 /lockoutwindow:30
 Write-Host "    - Account lockout and password expiration set." -ForegroundColor Gray
 
@@ -73,19 +73,21 @@ Write-Host "    - SMBv1 and LLMNR disabled." -ForegroundColor Gray
 # ------------------------------------------------------------------------------
 Write-Host "[+] Hardening Cryptography (Disabling Weak Protocols)..." -ForegroundColor Yellow
 
-$CryptoPath = "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols"
-
-# Disable insecure protocols (SSL 2.0, SSL 3.0, TLS 1.0, TLS 1.1)
 $Protocols = @("SSL 2.0", "SSL 3.0", "TLS 1.0", "TLS 1.1")
+
 foreach ($Proto in $Protocols) {
-    $ServerPath = "$CryptoPath\$Proto\Server"
-    if (!(Test-Path $ServerPath)) { New-Item -Path $ServerPath -Force }
-    New-ItemProperty -Path $ServerPath -Name "Enabled" -Value 0 -PropertyType DWORD -Force | Out-Null
-    New-ItemProperty -Path $ServerPath -Name "DisabledByDefault" -Value 1 -PropertyType DWORD -Force | Out-Null
+    # Absolute path to avoid interface/provider errors
+    $FullKey = "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\$Proto\Server"
+
+    if (!(Test-Path $FullKey)) { 
+        New-Item -Path $FullKey -Force | Out-Null 
+    }
+
+    New-ItemProperty -Path $FullKey -Name "Enabled" -Value 0 -PropertyType DWORD -Force | Out-Null
+    New-ItemProperty -Path $FullKey -Name "DisabledByDefault" -Value 1 -PropertyType DWORD -Force | Out-Null
 }
 
-# Enforce TLS 1.2+ for .NET and the System
-Write-Host "    - Enforcing TLS 1.2+ for .NET and System..." -ForegroundColor Gray
+# Enforce TLS 1.2+ for .NET Framework
 $DotNetPaths = @(
     "HKLM:\SOFTWARE\Microsoft\.NETFramework\v4.0.30319",
     "HKLM:\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319"

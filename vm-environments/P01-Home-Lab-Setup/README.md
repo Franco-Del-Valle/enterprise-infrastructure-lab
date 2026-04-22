@@ -2,7 +2,7 @@
 **Roadmap Reference:** Item #1
 
 ## Overview
-This project documents the architecture and implementation of a dedicated cybersecurity laboratory. The primary goal is to provide a controlled, enterprise-grade environment for malware analysis, penetration testing, and network monitoring, ensuring total isolation between the host machine and the virtualized segments.
+This repository documents the architecture and implementation of a dedicated cybersecurity laboratory. The primary goal is to provide a controlled, enterprise-grade environment for malware analysis, penetration testing, and network monitoring, ensuring total isolation between the host machine and the virtualized segments.
 
 ## Technical Specifications
 * **Hypervisor:** Oracle VirtualBox.
@@ -21,9 +21,9 @@ The laboratory is logically segmented into three distinct zones managed by the p
 | **Lab/Attack** | `vtnet2` | 192.168.20.0/24 | Active testing zone (Kali Linux & Targets) |
 
 ## Evidence & Topology
-The logical state of the interfaces and system information is captured in the following dashboard view:
-![Logical Topology](./Architecture/logical-topology.PNG)
+The logical state of the interfaces and system information is captured in the following console output:
+![Final Network Topology](./Architecture/FinalNetworkTopology.PNG)
 
 ## How to Replicate
-1. **Configurations:** Import the XML files located in the `/configs/` directory (Exported from pfSense Diagnostics).
+1. **Configurations:** Import the XML files located in the `/configs/` directory (Exported from pfSense).
 2. **Topology:** Reference the Mermaid diagrams in `/Architecture/` to match VirtualBox Internal Network names.

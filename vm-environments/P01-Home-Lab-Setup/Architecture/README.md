@@ -1,21 +1,38 @@
-# Personal CyberSecurity HomeLab 🚀
+# Network Architecture & Deployment Documentation
 
-## Overview
-This repository documents the architecture and deployment of a virtualized laboratory environment designed for network security testing, automation, and infrastructure management. The lab is built on a **Type-2 Hypervisor (VirtualBox)** and utilizes **pfSense** as the core security gateway.
+This directory contains the visual evidence and technical specifications of the laboratory's foundational layer. The deployment followed a structured approach, from raw OS installation to advanced web-based configuration.
 
-## Network Architecture
-The environment is logically segmented to enforce isolation between management assets and laboratory targets:
+## 🛠️ Phase 1: OS Installation & Console Setup
+The initial phase focused on provisioning the pfSense security gateway on the VirtualBox hypervisor.
 
-| Segment | Interface | Subnet | Purpose |
-| :--- | :--- | :--- | :--- |
-| **WAN** | `vtnet0` | DHCP (Bridged) | Upstream Internet Gateway |
-| **LAN (Management)** | `vtnet1` | 192.168.10.0/24 | Secure zone for administration (Windows Tiny10) |
-| **OPT1 (Lab/Attack)** | `vtnet2` | 192.168.20.0/24 | Isolated environment for Kali Linux & Windows Server |
+* **Base Installation:** Standardized FreeBSD-based partitioning and core system deployment.
+    * `![Install](./pfsense-01-install-start.png)`
+    * `![Cleanup](./pfsense-03-vbox-cleanup.png)`
+* **Hardware Mapping:** Manual assignment of virtual network interfaces (vtnet) to match the logical topology.
+    * `![Assignments](./pfsense-04-console-assign.png)`
+* **Identity & Addressing:** Establishing the Management Gateway IP (`192.168.10.1`).
+    * `![IP Setup](./pfsense-05-console-ip.png)`
+    * `![Main Menu](./pfsense-06-console-menu.png)`
 
-## Deployment Highlights
-* **pfSense Gateway:** Configured with specialized DNS (8.8.8.8) and RFC1918 tuning for virtualized NAT environments.
-* **Management Station:** Deployed a lightweight Windows Tiny10 instance to minimize resource overhead while maintaining full GUI administrative capabilities.
-* **Security Posture:** Implemented a "Default Deny" policy across all internal segments except for explicitly provisioned management traffic.
+## 🌐 Phase 2: Web-Based Provisioning (via Tiny10)
+Once the console baseline was established, the final parameterization was conducted through the secure Management segment.
 
----
-*Status: Phase 1 (Infrastructure & Routing) - Complete.*
+* **Administrative Access:** Secure WebGUI login from the Windows Tiny10 node.
+    * `![Web Login](./pfsense-07-webgui-login.png)`
+* **System Hardening Wizard:**
+    * **DNS/NTP:** Configured for synchronized security logging. `![NTP](./pfsense-09-wizard-ntp.png)`
+    * **WAN Tuning:** Suppressing RFC1918 traffic to prevent local subnet leakage. `![WAN](./pfsense-10-wizard-wan.png)`
+
+## 🔌 Phase 3: Hypervisor Mapping & Connectivity
+Validation of the physical-to-virtual (P2V) translation across all lab nodes.
+
+* **Segment Isolation:** Evidence of dedicated Internal Networks for VLAN 10 and VLAN 20.
+    * `![VLAN 10 Mapping](./pfsense-vlan10-config.png)`
+    * `![VLAN 20 Mapping](./pfsense-vlan20-config.png)`
+* **Endpoint Integration:** Successful binding of Windows Server and Kali Linux to the Lab segment.
+    * `![WinServer Mapping](./winserver-vlan-mapping.png)`
+    * `![Kali Mapping](./kali-vlan-mapping.png)`
+
+## 📊 Final Logical Topology
+The completed dashboard showing all interfaces active, secured, and routing traffic correctly.
+`![Final Dashboard](./pfsense-13-final-dashboard.png)`

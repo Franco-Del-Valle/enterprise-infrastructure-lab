@@ -27,3 +27,5 @@ The logical state of the interfaces and system information is captured in the fo
 ## How to Replicate
 1. **Configurations:** Import the XML files located in the `/configs/` directory (Exported from pfSense).
 2. **Topology:** Reference the Mermaid diagrams in `/Architecture/` to match VirtualBox Internal Network names.
+
+For a detailed step-by-step breakdown of the installation process, including console screenshots and hypervisor mapping, please refer to the Architecture Documentation.

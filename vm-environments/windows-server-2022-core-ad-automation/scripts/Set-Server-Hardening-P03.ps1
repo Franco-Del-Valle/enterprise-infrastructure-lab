@@ -1,5 +1,5 @@
 # ==============================================================================
-# Project: Project 02 - Windows Server Core Hardening Baseline
+# Project: Project 03 - Windows Server Core Hardening Baseline
 # Repository: network-defense-automation
 # Folder: /security-hardening
 # Author: Franco Del Valle (GhostDemon2020)

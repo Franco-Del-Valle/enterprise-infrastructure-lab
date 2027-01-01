@@ -1,3 +1,5 @@
+🌐 **Idioma:** [English](./README.md) | [Español](./LEEME.md)
+
 # Windows Server 2022 Core & AD Automation 🏗️
 This repository focuses on the automated deployment and administration of Windows Server environments, specifically tailored for Active Directory Domain Services (AD DS).
 

@@ -1,3 +1,5 @@
+🌐 **Language:** [English](./README.md) | [Español](./LEEME.md)
+
 # Virtual Environment & Home Lab Architecture
 
 This folder contains the technical documentation and configuration details of my primary virtualization environment. This lab is designed to simulate a corporate network for testing administration, automation, and security hardening.

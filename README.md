@@ -25,6 +25,6 @@ The automation workflows and infrastructure setups documented here are strictly 
 
 ## 🚀 Roadmap Synchronization
 For detailed security analysis, compliance notes, and execution evidence, please refer to the main portfolio:
-1. **P01 - Home Lab Setup:** vm-environments/P01-Home-Lab-Setup
+1. **P01 - Home Lab Setup:** https://github.com/Franco-Del-Valle/enterprise-infrastructure-lab/tree/main/vm-environments/P01-Home-Lab-Setup
 2. **P03 - Server Hardening Baseline:** [Link to Network Defense Repo/P03]
 3. **P04 - Full Disk Encryption:** [Link to Network Defense Repo/P04]

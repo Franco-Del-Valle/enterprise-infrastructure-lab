@@ -1,38 +1,47 @@
+🌐 **Language:** [English](./network_topology_diagram.md) | [Español](./diagrama_topologia_red.md)
+
 # Network Topology Diagram (VirtualBox)
 
 ### Physical-to-Virtual Map (Type 2 Hypervisor)
-*This diagram is currently a schematic representation of the logical connections.*
+*Schematic representation of the segmented laboratory running on Oracle VirtualBox.*
 
 ```mermaid
 graph TD
     %% Physical Network
     Router[Home Router / Internet]
-    HostPC[Host PC (Physical)]
+    HostPC[Host PC - Physical]
 
     %% Hypervisor Layer
-    subgraph VirtualBox_Hypervisor
-        VM1[pfSense Firewall/Router]
-        VM2[Windows Server Core]
-        VM3[Kali Linux]
-        VM4[Tiny10 (Client)]
+    subgraph VirtualBox_Hypervisor [Oracle VirtualBox]
+        VM1[pfSense Firewall/Router<br/>2.8.1-RELEASE]
+        
+        subgraph VLAN10 [LAN / Management - 192.168.10.0/24]
+            VM4[Windows Tiny10<br/>Admin Workstation]
+        end
+
+        subgraph VLAN20 [OPT1 / Lab - 192.168.20.0/24]
+            VM2[Windows Server 2022 Core<br/>AD DS / DNS]
+            VM3[Kali Linux<br/>Security Auditing]
+        end
     end
 
     %% Network Connections
-    Router --"Bridged Adapter"--> VM1
-    VM1 --"Internal Net: Management"--> VM2
-    VM1 --"Internal Net: Offensive"--> VM3
-    VM1 --"Internal Net: LAN"--> VM4
+    Router -- "WAN (vtnet0)<br/>Bridged Adapter" --> VM1
+    VM1 -- "Internal Net (vtnet1)<br/>192.168.10.1" --> VLAN10
+    VM1 -- "Internal Net (vtnet2)<br/>192.168.20.1" --> VLAN20
     HostPC -.-> VirtualBox_Hypervisor
 
     %% Services
-    VM2 -.->|"AD DS / DNS"| VM4
-    VM1 -.->|"DHCP"| VM4
+    VM1 -.->|"DHCP / Gateway"| VLAN10
+    VM1 -.->|"DHCP / Gateway / Firewall"| VLAN20
+    VM2 -.->|"AD DS / DNS"| VM3
 
     %% Styling
     classDef physical fill:#f9f,stroke:#333,stroke-width:2px;
     classDef vm fill:#ccf,stroke:#333,stroke-width:1px;
     classDef net fill:#ffc,stroke:#333,stroke-width:1px;
 
-    class Router physical;
+    class Router,HostPC physical;
     class VM1,VM2,VM3,VM4 vm;
-    class VirtualBox_Hypervisor net;
+    class VirtualBox_Hypervisor,VLAN10,VLAN20 net;
+```

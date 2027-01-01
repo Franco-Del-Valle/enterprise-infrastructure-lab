@@ -26,5 +26,5 @@ Los flujos de automatización y configuraciones de infraestructura documentados 
 ## 🚀 Sincronización con el Roadmap
 Para análisis de seguridad detallados, notas de cumplimiento y evidencia de ejecución, consultá el portfolio principal:
 1. **P01 - Home Lab Setup:** https://github.com/Franco-Del-Valle/enterprise-infrastructure-lab/tree/main/vm-environments/P01-Home-Lab-Setup
-2. **P03 - Server Hardening Baseline:** [Link to Network Defense Repo/P03]
-3. **P04 - Full Disk Encryption:** [Link to Network Defense Repo/P04]
+2. **P03 - Server Hardening Baseline:** https://github.com/Franco-Del-Valle/enterprise-infrastructure-lab/blob/main/vm-environments/windows-server-2022-core-ad-automation/scripts/Set-Server-Hardening-P03.ps1
+3. **P04 - Full Disk Encryption:** https://github.com/Franco-Del-Valle/enterprise-infrastructure-lab/blob/main/vm-environments/windows-server-2022-core-ad-automation/scripts/Setup-SecureStorage-P04.ps1

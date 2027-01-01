@@ -1,8 +1,16 @@
 # Windows Server 2022 Core & AD Automation 🏗️
 This repository focuses on the automated deployment and administration of Windows Server environments, specifically tailored for Active Directory Domain Services (AD DS).
 
+## 📁 Repository Structure
+- **`vm-environments/`**
+  - `P01-Home-Lab-Setup/`: Base virtualization setup and network segmentation.
+  - `diagrams/`: Architectural and topology diagrams.
+  - `windows-server-2022-core-ad-automation/`: Active Directory automation and hardening scripts.
+- **`custom-cyber-ranges/`** *(Planned)*
+  - Reserved for Project #46 (Evolution from Home Lab Setup).
+
 ## 📂 Project Structure & Security Integration
-The automation workflows and infrastructure setups documented here are strictly aligned with the security roadmap found in the [Network Defense Automation](https://github.com/FrancoDelValle/network-defense-automation) repository.
+The automation workflows and infrastructure setups documented here are strictly aligned with the security roadmap found in the [Network Defense Automation](https://github.com/Franco-Del-Valle/network-defense-automation) repository.
 
 ### 🛠️ Core Infrastructure & Security Scripts
 - **Home Lab Foundation (Project 01):**
